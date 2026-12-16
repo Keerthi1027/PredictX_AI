@@ -91,3 +91,144 @@ Three machine learning algorithms were trained and evaluated:
 
 **Selected Model:** Tuned XGBoost Classifier
 
+XGBoost was selected based on its validation performance, particularly its ability to identify machine failures.
+
+### Model Optimization
+
+- **Algorithm:** XGBoost
+- **Hyperparameter Optimization:** RandomizedSearchCV
+- **Cross-validation:** 5-fold Stratified Cross-Validation
+- **Parameter Combinations:** 25 randomized candidates
+- **Optimization Metric:** Average Precision (PR-AUC)
+- **Decision Threshold:** 0.60
+- **Class Imbalance Handling:** `scale_pos_weight`
+
+The decision threshold was selected using validation data to balance precision and recall.
+
+## Model Input Features
+
+The final model uses the following eight input features:
+
+1. `air_temperature`
+2. `process_temperature`
+3. `rotational_speed`
+4. `torque`
+5. `tool_wear`
+6. `type_h`
+7. `type_l`
+8. `type_m`
+
+The model estimates the probability of machine failure based on these input parameters.
+
+## Final Test Results
+
+The selected XGBoost model was evaluated on an independent test dataset containing 1,500 records, including 51 machine failure cases.
+
+| Evaluation Metric | Test Score |
+|---|---:|
+| Accuracy | 98.00% |
+| Precision | 69.09% |
+| Recall | 74.51% |
+| F1 Score | 71.70% |
+| PR-AUC | 81.28% |
+| ROC-AUC | 97.48% |
+
+These results represent performance on the held-out test split of the synthetic AI4I dataset. They should not be interpreted as guaranteed real-world industrial performance.
+
+## Explainable AI (XAI)
+
+PredictX AI incorporates feature importance analysis and SHAP (SHapley Additive exPlanations) to understand the influence of input features on model predictions.
+
+The most influential features in the trained model were:
+
+1. Torque
+2. Rotational speed
+3. Tool wear
+
+These features collectively account for approximately 72.44% of the model's normalized feature importance.
+
+SHAP analysis provides additional insight into how features contribute to individual predictions and overall model behavior.
+
+**Note:** Feature importance and SHAP values describe model behavior and associations; they do not establish causation.
+
+## Model Inference
+
+The repository includes a Python inference script (`predict.py`) that:
+
+- Loads the trained XGBoost model.
+- Reads the feature configuration.
+- Accepts industrial sensor measurements.
+- Calculates the machine failure probability.
+- Applies the configured decision threshold.
+- Returns the predicted result and failure probability.
+
+The inference script can be executed locally after installing the required dependencies.
+
+### Installation
+
+```bash
+git clone https://github.com/Keerthi1027/PredictX_AI.git
+
+cd PredictX_AI
+
+pip install -r requirements.txt
+```
+
+### Run Prediction
+
+```bash
+python predict.py
+```
+
+## Repository Structure
+
+```text
+PredictX_AI/
+├── PredictX_AI_Development.ipynb
+├── README.md
+├── predict.py
+├── requirements.txt
+├── predictx_xgboost.json
+├── feature_config.json
+├── test_metrics.json
+└── confusion_matrix.png
+```
+
+## Published Resources
+
+- **GitHub Repository:** https://github.com/Keerthi1027/PredictX_AI
+- **Kaggle Dataset:** https://www.kaggle.com/datasets/keerthikodali7/predictx-ai-industrial-predictive-dataset
+- **Hugging Face Model:** https://huggingface.co/KPK07/predictx-ai-machine-failure-prediction
+
+## Limitations
+
+- The original dataset is synthetic and does not represent real-time industrial sensor measurements.
+- The model is designed for binary machine failure classification.
+- Predictions should not replace industrial safety systems or expert maintenance decisions.
+- Real-world deployment requires validation using representative factory sensor data.
+- Model performance may vary across different machines, operating conditions, and industrial environments.
+
+## Future Improvements
+
+- Validate the model using real-world industrial sensor datasets.
+- Develop a real-time predictive monitoring interface.
+- Integrate model monitoring and data drift detection.
+- Explore failure-type classification using suitable labeled datasets.
+- Investigate Remaining Useful Life (RUL) prediction using appropriate time-series data.
+- Explore edge deployment for industrial monitoring applications.
+
+## License and Attribution
+
+The original AI4I 2020 Predictive Maintenance Dataset is licensed under **CC BY 4.0**.
+
+Please refer to and cite the original dataset when reusing its data:
+
+**Dataset DOI:** https://doi.org/10.24432/C5HS5C
+
+The license of the original dataset is separate from the licenses applicable to the project's code and trained model.
+
+## Author
+
+**Keerthi Pranavi Kodali**
+
+GitHub: https://github.com/Keerthi1027
