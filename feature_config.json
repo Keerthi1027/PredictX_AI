@@ -1,0 +1,16 @@
+{
+    "features": [
+        "air_temperature",
+        "process_temperature",
+        "rotational_speed",
+        "torque",
+        "tool_wear",
+        "type_h",
+        "type_l",
+        "type_m"
+    ],
+    "target": "Machine failure",
+    "threshold": 0.6,
+    "positive_class": 1,
+    "negative_class": 0
+}
