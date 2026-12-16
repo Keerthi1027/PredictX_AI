@@ -1,89 +1,93 @@
 # PredictX AI – Intelligent Industrial Predictive Maintenance
 
 ## Overview
-PredictX AI is a machine learning-based predictive maintenance project that identifies potential industrial machine failures using sensor data. It uses a tuned XGBoost classifier to predict machine failure and applies explainable AI techniques to understand influential sensor parameters.
+
+PredictX AI is a machine learning-based predictive maintenance project designed to identify potential industrial machine failures using sensor data.
+
+It uses a tuned XGBoost classifier to predict machine failure and incorporates Explainable AI (XAI) techniques to understand which sensor parameters influence model predictions.
+
+The project demonstrates how machine learning can support proactive maintenance decisions and help reduce unexpected industrial downtime.
 
 ## Problem Statement
-Unexpected industrial machine failures can lead to production downtime, maintenance costs, and operational disruptions. PredictX AI explores how machine learning can identify failure patterns from industrial sensor measurements and support proactive maintenance decisions.
+
+Unexpected industrial machine failures can result in production downtime, increased maintenance costs, and operational disruptions.
+
+PredictX AI explores how machine learning algorithms can identify failure patterns from industrial sensor measurements and support early identification of potential machine failures.
 
 ## Dataset
-- **Source:** AI4I 2020 Predictive Maintenance Dataset
-- **Records:** 10,000
-- **Target:** Machine failure (binary classification)
-- **Features:** Air temperature, process temperature, rotational speed, torque, tool wear, and machine type.
 
-Original dataset: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+- **Dataset:** AI4I 2020 Predictive Maintenance Dataset
+- **Source:** UCI Machine Learning Repository
+- **Total Records:** 10,000
+- **Target Variable:** Machine failure
+- **Task:** Binary classification
+- **Input Features:** 8
 
-Original dataset DOI: 10.24432/C5HS5C
+### Original Dataset Features
 
-The AI4I dataset is synthetic and does not represent live factory telemetry.
+- Air temperature
+- Process temperature
+- Rotational speed
+- Torque
+- Tool wear
+- Machine type
+
+Machine type was converted into three one-hot encoded features, resulting in eight model input features.
+
+**Original Dataset:** https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+
+**Dataset DOI:** 10.24432/C5HS5C
+
+**Dataset Limitation:** The original AI4I 2020 dataset is synthetic and does not represent live factory telemetry.
+
+## Data Preprocessing
+
+The dataset underwent the following preprocessing steps:
+
+1. Data inspection and cleaning.
+2. Duplicate and missing-value checks.
+3. Removal of unnecessary identifier columns.
+4. Removal of failure-mode columns to prevent target leakage.
+5. Machine-type encoding using one-hot encoding.
+6. Feature selection and preparation.
+7. Stratified splitting into training, validation, and testing datasets.
+8. Analysis and handling of class imbalance.
+
+### Dataset Split
+
+| Dataset | Records |
+|---|---:|
+| Training | 7,000 |
+| Validation | 1,500 |
+| Testing | 1,500 |
+| **Total** | **10,000** |
+
+The stratified split preserves the original class distribution across all three datasets.
 
 ## Methodology
-1. Data cleaning and preprocessing.
-2. Feature engineering and machine-type encoding.
-3. Removal of identifiers and failure-mode columns to prevent data leakage.
-4. Stratified training, validation, and test splitting.
-5. Class imbalance handling.
-6. Training and comparison of Logistic Regression, Random Forest, and XGBoost.
-7. Hyperparameter tuning using RandomizedSearchCV.
-8. Classification threshold selection.
-9. Feature importance and SHAP-based explainability.
-10. Final evaluation on held-out test data.
 
-## Model
-**Selected model:** Tuned XGBoost Classifier
+The project follows a complete machine learning development workflow:
 
-**Decision threshold:** 0.60
+1. Dataset collection and exploration.
+2. Data cleaning and preprocessing.
+3. Feature engineering and machine-type encoding.
+4. Prevention of data leakage.
+5. Stratified dataset splitting.
+6. Class imbalance analysis and handling.
+7. Training multiple machine learning algorithms.
+8. Model comparison and selection.
+9. Hyperparameter optimization using RandomizedSearchCV.
+10. Decision threshold selection using validation data.
+11. Feature importance and SHAP-based explainability.
+12. Final evaluation on held-out test data.
 
-The model uses eight input features to estimate the probability of machine failure.
+## Machine Learning Models
 
-## Final Test Results
+Three machine learning algorithms were trained and evaluated:
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 0.9800 |
-| Precision | 0.6909 |
-| Recall | 0.7451 |
-| F1 Score | 0.7170 |
-| PR-AUC | 0.8128 |
-| ROC-AUC | 0.9748 |
+- Logistic Regression
+- Random Forest Classifier
+- XGBoost Classifier
 
-The test set contains 1,500 records, including 51 failure cases.
+**Selected Model:** Tuned XGBoost Classifier
 
-## Explainable AI
-Feature importance and SHAP analysis identify torque, rotational speed, and tool wear as influential features in the model's predictions.
-
-These relationships indicate model associations, not proof of causation.
-
-## Repository Structure
-
-PredictX_AI/
-├── PredictX_AI_Development.ipynb
-├── README.md
-├── predict.py
-├── requirements.txt
-├── predictx_xgboost.json
-├── feature_config.json
-├── test_metrics.json
-└── confusion_matrix.png
-
-
-## Limitations
-- The dataset is synthetic.
-- The model is trained for binary machine failure classification.
-- Predictions should not be treated as a replacement for industrial safety systems or expert maintenance decisions.
-- Real-world deployment requires validation on representative factory data.
-
-## Future Improvements
-- Validate on real industrial sensor datasets.
-- Develop a real-time predictive monitoring interface.
-- Add model monitoring and drift detection.
-- Explore failure-type classification and remaining useful life prediction using suitable datasets.
-
-## License and Attribution
-The original AI4I 2020 dataset is licensed under CC BY 4.0. Please cite the original dataset when reusing it.
-
-## Author
-**Keerthi Pranavi Kodali**
-
-GitHub: https://github.com/Keerthi1027
