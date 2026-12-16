@@ -57,16 +57,16 @@ These relationships indicate model associations, not proof of causation.
 
 ## Repository Structure
 
-```text
 PredictX_AI/
-├── models/
-│   └── predictx_xgboost.json
-├── config/
-│   └── feature_config.json
-└── results/
-    ├── test_metrics.json
-    └── confusion_matrix.png
-```
+├── PredictX_AI_Development.ipynb
+├── README.md
+├── predict.py
+├── requirements.txt
+├── predictx_xgboost.json
+├── feature_config.json
+├── test_metrics.json
+└── confusion_matrix.png
+
 
 ## Limitations
 - The dataset is synthetic.
